@@ -1,0 +1,48 @@
+# Render Blueprint — declarative service definition
+# Drop this in your repo root and click "New +" → "Blueprint" on Render.
+
+services:
+  - type: web
+    name: tgbot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Required — Telegram
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+
+      # Optional — DB channel for caching
+      - key: DB_CHANNEL
+        sync: false
+
+      # Optional — MongoDB Atlas for sub/seen persistence
+      - key: MONGODB_URL
+        sync: false
+
+      # Tunables with safe defaults
+      - key: POLL_INTERVAL
+        value: "30"
+      - key: SPLIT_SIZE
+        value: "2000"
+      - key: ADMIN_IDS
+        sync: false
+
+      # Ads (optional)
+      - key: AD_TEXT
+        sync: false
+      - key: AD_BUTTON_TEXT
+        sync: false
+      - key: AD_BUTTON_URL
+        sync: false
+
+      # Render sets PORT — we listen on 10000
+      - key: PORT
+        value: "10000"

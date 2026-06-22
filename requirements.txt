@@ -1,0 +1,9 @@
+pyrogram==2.0.106
+tgcrypto
+aiohttp
+cloudscraper
+requests
+beautifulsoup4
+motor
+pymongo
+playwright==1.47.0

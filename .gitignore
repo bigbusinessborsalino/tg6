@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.session
+*.session-journal
+downloads/
+.env
+*.env
+.venv/
+venv/
+node_modules/
+*.log
+.DS_Store
